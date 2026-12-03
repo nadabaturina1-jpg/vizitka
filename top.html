@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Квартиры недели в Улан-Удэ — Роман Архипов</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arhipov-roman.ru">
+  <meta property="og:title" content="Квартиры недели в Улан-Удэ — закрытая подборка">
+  <meta property="og:description" content="Варианты без первоначального взноса, с рассрочкой на ПВ и скидками до 1,15 млн ₽. Актуальная подборка от Романа Архипова.">
+  <meta property="og:image" content="https://arhipov-roman.ru">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1a365d;
+      --accent: #d93829;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+    .header {
+      background: var(--primary);
+      color: #fff;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    .header h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .header p { font-size: 14px; opacity: 0.9; max-width: 480px; margin: 0 auto; }
+    .badge-date {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 16px; }
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border: 1px solid var(--border);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      background: #fee2e2;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .tag.blue { background: #e0f2fe; color: #0369a1; }
+    .tag.green { background: #dcfce7; color: #15803d; }
+    .lot-num { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .card h3 { font-size: 17px; margin-bottom: 4px; color: var(--primary); }
+    .sub-loc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .grid-params {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #f9fafb;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .param span { display: block; font-size: 11px; color: var(--muted); }
+    .param strong { font-size: 14px; color: var(--text); }
+    .old-price { text-decoration: line-through; color: var(--muted); font-size: 12px; margin-right: 4px; }
+    .btn-max {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn-max:active { opacity: 0.9; }
+    .footer-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 24px;
+      border: 1px solid var(--border);
+    }
+    .footer-card h2 { font-size: 18px; margin-bottom: 6px; }
+    .footer-card p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .btn-outline {
+      display: block;
+      padding: 11px;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge-date">Актуальная подборка • Улан-Удэ</div>
+  <h1>Квартиры недели</h1>
+  <p>Закрытые предложения от застройщиков и инвесторов: без первоначального взноса, с рассрочкой и скидками</p>
+</div>
+
+<div class="container">
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterCards('all', this)">Все (18)</button>
+    <button class="filter-btn" onclick="filterCards('nopv', this)">Без ПВ / Рассрочка</button>
+    <button class="filter-btn" onclick="filterCards('discount', this)">Со скидкой</button>
+    <button class="filter-btn" onclick="filterCards('1k', this)">Студии и 1-комн.</button>
+    <button class="filter-btn" onclick="filterCards('2k', this)">2-комн.</button>
+  </div>
+
+  <div id="cards-list">
+
+    <!-- Лот 1 -->
+    <div class="card" data-tags="nopv 1k">
+      <div class="card-top">
+        <span class="tag">ПВ в рассрочку на 2 года</span>
+        <span class="lot-num">Вариант № 1</span>
+      </div>
+      <h3>1-комн. квартира • 43,35 м²</h3>
+      <div class="sub-loc">Закрытое предложение в центре города • Сдача: 4 кв. 2027</div>
+      <div class="grid-params">
+        <div class="param"><span>Стоимость</span><strong>7 803 000 ₽</strong></div>
+        <div class="param"><span>Наличными на старт</span><strong>500 000 ₽</strong></div>
+        <div class="param"><span>Рассрочка на ПВ</span><strong>54 291 ₽/мес</strong></div>
+        <div class="param"><span>Ипотека (ДВИ)</span><strong>6 000 000 ₽</strong></div>
+      </div>
+      <a class="btn-max" href="https://max.ru/u/f9LHodD0cOIFqo90Ay9VpoXk7B-L8c0RNwmuogosMTGKDohM_WLU5BPSi44" target="_blank">Узнать ЖК и получить планировку в MAX</a>
+    </div>
+
+    <!-- Лот 2 -->
+    <div class="card" data-tags="nopv 1k">
+      <div class="card-top">
+        <span class="tag">ПВ в рассрочку на 2 года</span>
+        <span class="lot-num">Вариант № 2</span>
+      </div>
+      <h3>Просторная 1-комн. • 51,09 м²</h3>
+      <div class="sub-loc">Жилой комплекс в Октябрьском районе • Сдача: 2 кв. 2027</div>
+      <div class="grid-params">
+        <div class="param"><span>Стоимость</span><strong>7 408 050 ₽</strong></div>
+        <div class="param"><span>Наличными на старт</span><strong>500 000 ₽</strong></div>
+        <div class="param"><span>Рассрочка на ПВ</span><strong>41 209 ₽/мес</strong></div>
+        <div class="param"><span>Ипотека (ДВИ)</span><strong>5 919 032 ₽</strong></div>
+      </div>
+      <a class="btn-max" href="https://max.ru/u/f9LHodD0cOIFqo90Ay9VpoXk7B-L8c0RNwmuogosMTGKDohM_WLU5BPSi44" target="_blank">Узнать ЖК и получить планировку в MAX</a>
+    </div>
+
+    <!-- Лот 3 -->
+    <div class="card" data-tags="nopv 1k">
+      <div class="card-top">
+        <span class="tag">Центр города • Рассрочка на ПВ</span>
+        <span class="lot-num">Вариант № 3</span>
+      </div>
+      <h3>1-комн. квартира в центре • 39,55 м²</h3>
+      <div class="sub-loc">Современный ЖК в центре • Сдача: 4 кв. 2027</div>
+      <div class="grid-params">
+        <div class="param"><span>Стоимость</span><strong>7 712 250 ₽</strong></div>
+        <div class="param"><span>Наличными на старт</span><strong>700 000 ₽</strong></div>
+        <div class="param"><span>Рассрочка на ПВ</span><strong>84 354 ₽/мес</strong></div>
+        <div class="param"><span>Ипотека</span><strong>6 000 000 ₽</strong></div>
+      </div>
+      <a class="btn-max" href="https://max.ru/u/f9LHodD0cOIFqo90Ay9VpoXk7B-L8c0RNwmuogosMTGKDohM_WLU5BPSi44" target="_blank">Узнать ЖК и получить планировку в MAX</a>
+    </div>
+
+    <!-- Лот 4 -->
+    <div class="card" data-tags="nopv 2k">
+      <div class="card-top">
+        <span class="tag green">Без ПВ • Старт от 100 тыс. ₽</span>
+        <span class="lot-num">Вариант № 4</span>
+      </div>
+      <h3>Большая 2-комн. квартира • 72,5 м²</h3>
+      <div class="sub-loc">ЖК Авиатор • Сдача: 4 кв. 2028</div>
+      <div class="grid-params">
+        <div class="param"><span>Стоимость</span><strong>9 000 000 ₽</strong></div>
+        <div class="param"><span>Первоначальный взнос</span><strong>0 ₽ (без ПВ)</strong></div>
+        <div class="param"><span>Вход на старт</span><strong>100 000 ₽</strong></div>
+        <div class="param"><span>Срок сдачи</span><strong>4 кв. 2028</strong></div>
+      </div>
+      <a class="btn-max" href="https://max.ru/u/f9LHodD0cOIFqo90Ay9VpoXk7B-L8c0RNwmuogosMTGKDohM_WLU5BPSi44" target="_blank">Получить планировку и расчёт в MAX</a>
+    </div>
+
+    <!-- Лот 5 -->
+    <div class="card" data-tags="discount 2k">
+      <div class="card-top">
+        <span class="tag">Выгода 651 385 ₽</span>
+        <span class="lot-num">Вариант № 5</span>
+      </div>
+      <h3>2-комн. квартира со скидкой • 50,3 м²</h3>
+      <div class="sub-loc">ЖК Новая высота • Сдача: июль 2029</div>
+      <div class="grid-params">
+        <div class="param"><span>Цена со скидкой</span><strong><span class="old-price">9 305 500</span> 8 654 115 ₽</strong></div>
+        <div class="param"><span>Первоначальный взнос</span><strong>2 654 115 ₽</strong></div>
+        <div class="param"><span>Ипотека</span><strong>6 000 000 ₽</strong></div>
+        <div class="param"><span>Экономия</span><strong>651 385 ₽</strong></div>
+      </div>
+      <a class="btn-max" href="https://max.ru/u/f9LHodD0cOIFqo90Ay9VpoXk7B-L8c0RNwmuogosMTGKDohM_WLU5BPSi44" target="_blank">Получить планировку и расчёт в MAX</a>
+    </div>
+
+    <!-- Лот 6 -->
+    <div class="card" data-tags="2k">
